@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="description" content="Anti Pencilslop is an AI-native Roblox development studio and the team behind Copperfield, a combined-arms tactical sandbox.">
+  <title>Anti Pencilslop — Eradicate the Boilerplate</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Anti Pencilslop home">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M14 4H4v10m22-10h10v10M4 26v10h10m22-10v10H26" stroke="currentColor" stroke-width="2"/><path d="m11 24 14-14 5 5-14 14-7 2 2-7Z" stroke="currentColor" stroke-width="2"/><path d="m9 9 22 22" stroke="#0a0c10" stroke-width="5"/><path d="m9 9 22 22" stroke="currentColor" stroke-width="2"/></svg>
+        <span>ANTI <strong>PENCILSLOP</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#manifesto">Manifesto</a><a href="#problem">The Problem</a><a href="#arsenal">Our Arsenal</a><a href="#copperfield">Copperfield</a><a class="button nav-cta" href="#join">Join the Purge <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-meta mono"><span><i class="signal"></i> SYSTEM ONLINE</span><span>SYS.VER // 2026.11</span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> ROBLOX STUDIO // AI-NATIVE GAME ENGINEERING</p>
+            <h1 id="hero-title">THE ERA OF<br> MANUAL<br> <em>PENCILSLOP</em><br> IS OVER<span class="accent">.</span></h1>
+            <p class="lede">Manual-only workflows burn months on boilerplate. We put human vision in charge of AI tooling to build combined-arms systems, custom ballistics, and dense combat theaters. The target: <strong>10× iteration velocity.</strong></p>
+            <div class="actions"><a class="button primary" href="#copperfield" data-destination="play">Play Copperfield <span aria-hidden="true">↗</span></a><a class="button secondary" href="#manifesto">Read the Manifesto <span aria-hidden="true">↓</span></a></div>
+          </div>
+          <figure class="hero-display">
+            <figcaption class="frame-caption mono"><span><i class="signal"></i> FIELD FEED // 01</span><span>SECTOR: CF-01</span></figcaption>
+            <div class="hero-image"><img src="assets/field.svg" alt="" width="860" height="540" fetchpriority="high"><div class="image-label mono"><span>01 / COPPERFIELD</span><span>THEATER RECON</span></div></div>
+            <div class="terminal mono" aria-label="Simulated studio telemetry">
+              <div class="terminal-head"><span>▸ ERADICATION TELEMETRY</span><button id="telemetry-control" type="button" hidden>Pause</button><span id="telemetry-mode">SIMULATED</span></div>
+              <dl><div><dt>Boilerplate purged</dt><dd id="purged">98.4%</dd></div><div><dt>Iteration velocity</dt><dd id="velocity">12.6×</dd></div><div><dt>Active theaters</dt><dd>08</dd></div></dl>
+            </div>
+          </figure>
+        </div>
+        <div class="hero-footer mono"><span><i class="signal signal-orange"></i> STATUS: PENCILSLOP ERADICATION IN PROGRESS</span><a href="#manifesto">SCROLL FOR BRIEFING <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="manifesto" aria-labelledby="manifesto-title">
+      <p class="eyebrow"><span></span> 01 / THE MANIFESTO</p>
+      <div class="section-heading"><h2 id="manifesto-title">WHY PENCILSLOP<br> MUST DIE<span class="accent">.</span></h2><p>The enemy isn't craftsmanship. It's making good developers spend six months on work that should take six playtests. Humans set the taste, constraints, and standards. AI clears the repetitive work out of the way.</p></div>
+      <div class="comparison" id="problem">
+        <article><p class="card-tag mono"><span>01 / ARCHITECTURE</span><span aria-hidden="true">⌘</span></p><h3>Build systems,<br> not spaghetti.</h3><dl><dt>Legacy pencilslop</dt><dd>Hardcoded scripts that break when a second vehicle enters the build.</dd><dt>Anti Pencilslop</dt><dd>Small, reviewable Luau modules with clear interfaces and AI-assisted scaffolding.</dd></dl></article>
+        <article><p class="card-tag mono"><span>02 / ASSET FIDELITY</span><span aria-hidden="true">◇</span></p><h3>Retire the<br> gray boxes.</h3><dl><dt>Legacy pencilslop</dt><dd>Blocky placeholders that survive all the way to the public build.</dd><dt>Anti Pencilslop</dt><dd>Reviewed asset vaults with rigged models, working animation, and consistent materials.</dd></dl></article>
+        <article><p class="card-tag mono"><span>03 / ITERATION SPEED</span><span aria-hidden="true">↯</span></p><h3>Ship the patch.<br> Run it again.</h3><dl><dt>Legacy pencilslop</dt><dd>Six months to get the basics on screen. Another sprint to center the HUD.</dd><dt>Anti Pencilslop</dt><dd>Short playtest-to-patch loops. Fix what players feel, then measure it again.</dd></dl></article>
+      </div>
+    </section>
+
+    <section class="section game-section" id="copperfield" aria-labelledby="game-title">
+      <div class="shell">
+        <p class="eyebrow"><span></span> 02 / FLAGSHIP EXPERIENCE</p>
+        <div class="section-heading"><h2 id="game-title">COPPERFIELD<span class="accent">.</span></h2><p>A combined-arms Roblox shooter inspired by BattleBit Remastered. Infantry, armor, aircraft, and AI squads share one battlefield.</p></div>
+        <div class="theater" aria-label="Combat theater selector">
+          <div class="theater-image" id="theater-visual">
+            <div class="frame-caption mono"><span><i class="signal"></i> THEATER RECON</span><span id="theater-code">FIELD // 01</span></div>
+            <svg id="theater-map" viewBox="0 0 760 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="map-fallback" d="M0 222 138 180 246 208 342 114 478 192 630 93 760 155M0 254 138 212 246 240 342 146 478 224 630 125 760 187M0 286 138 244 246 272 342 178 478 256 630 157 760 219"/><g id="map-contours"></g><g class="map-target"><circle cx="0" cy="0" r="39"/><circle cx="0" cy="0" r="26"/><path d="M-51 0H-18M18 0H51M0-51V-18M0 18V51"/><circle cx="0" cy="0" r="3" fill="currentColor"/></g></svg>
+            <div class="theater-info" id="theater-info" aria-live="polite"><span class="mono" id="theater-type">INDUSTRIAL VALLEY</span><h3 id="theater-name">01 / COPPERFIELD</h3><p id="theater-description">Rail yards, refinery stacks, and a river crossing that keeps both factions honest.</p></div>
+          </div>
+          <div class="theater-list" id="theater-controls" role="group" aria-label="Choose a combat theater">
+            <p class="mono">SELECT THEATER <span>08 FILES</span></p>
+            <button type="button" aria-pressed="true"><span>01</span> Copperfield</button><button type="button" aria-pressed="false"><span>02</span> Iron Pine</button><button type="button" aria-pressed="false"><span>03</span> Iron Grid</button><button type="button" aria-pressed="false"><span>04</span> Jade Delta</button><button type="button" aria-pressed="false"><span>05</span> Arctic Fjord</button><button type="button" aria-pressed="false"><span>06</span> Black Gold</button><button type="button" aria-pressed="false"><span>07</span> Red Steppe</button><button type="button" aria-pressed="false"><span>08</span> Basalt Peak</button>
+          </div>
+        </div>
+        <div class="features" id="arsenal">
+          <article><p class="card-tag mono">01 / COMBINED ARMS</p><h3>Ground to air.</h3><p>HK416, M16, Grau, and open-top red dots. Crouch, prone, slide, or double-jump. Crew a tank with a cannon, coaxial MG, and smoke, or fly close air support with an autocannon, rockets, and flares.</p></article>
+          <article><p class="card-tag mono">02 / STRIKE &amp; DEFENSE</p><h3>Nothing gets a free hit.</h3><p>Four in-game ordnance tiers take cues from TOW-2B, HELLFIRE, SIDEWINDER, AARGM, TOMAHAWK, MIRV, and B61. CIWS, NASAMS, and SAMP/T are names for competing arcade defense systems.</p></article>
+          <article><p class="card-tag mono">03 / AI SQUADS</p><h3>Give the squad a job.</h3><p>AEGIS vs. OPFOR. Rally with <kbd>G</kbd> and ping with <kbd>Mouse 3</kbd>. Assign Pushers, Flankers, Overwatch, and Suppressors, or scout with FPV drones and deploy one-shot attack drones.</p></article>
+        </div>
+        <div class="ordnance">
+          <div class="ordnance-intro"><p class="eyebrow"><span></span> GAME SIM // ORD-01</p><h3>Fire Control</h3><p>Inspect Copperfield’s arcade ordnance. All values are fictional balance stats, in map tiles.</p><div class="ordnance-controls" id="ordnance-controls" role="group" aria-label="Choose ordnance"><button type="button" aria-pressed="true">TOW</button><button type="button" aria-pressed="false">HELLFIRE</button><button type="button" aria-pressed="false">TOMAHAWK</button><button type="button" aria-pressed="false">MIRV</button><button type="button" aria-pressed="false">NUKE</button></div></div>
+          <div class="ordnance-readout"><div class="ordnance-visual" aria-hidden="true"><span id="blast-ring"></span><b>+</b></div><div class="ordnance-detail" aria-live="polite"><h4 id="ordnance-name">TOW // TIER I</h4><dl><div><dt>Class</dt><dd id="ordnance-class">Precision</dd></div><div><dt>Blast radius</dt><dd id="ordnance-radius">2 map tiles</dd></div><div><dt>Counterplay</dt><dd id="ordnance-counter">Reactive shield pickup</dd></div></dl></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell detector" id="detector" aria-labelledby="detector-title">
+      <div><p class="eyebrow"><span></span> 03 / FIELD AUDIT</p><h2 id="detector-title">PENCILSLOP<br> DETECTOR<span class="accent">.</span></h2><p class="lede">Pick the symptoms you’ve seen in a Roblox build. This diagnosis is for laughs, not your performance review.</p></div>
+      <div class="audit"><fieldset><legend class="mono">SELECT OBSERVED SYMPTOMS</legend><label><input type="checkbox" autocomplete="off"> Uses untextured Part boxes for guns</label><label><input type="checkbox" autocomplete="off"> Takes three weeks to center a HUD bar</label><label><input type="checkbox" autocomplete="off"> Refuses AI tooling out of pride</label><label><input type="checkbox" autocomplete="off"> Zero combined-arms ballistics</label></fieldset><div class="audit-result"><label class="mono" for="threat-meter">PENCILSLOP THREAT RATING</label><meter id="threat-meter" min="0" max="100" value="0">0%</meter><output id="threat-output" aria-live="polite"><strong>0%</strong><span>PURE AI-DIRECTED</span></output></div></div>
+    </section>
+
+    <section class="section pipeline" id="join" aria-labelledby="pipeline-title"><div class="shell">
+      <p class="eyebrow"><span></span> 04 / STUDIO PIPELINE</p>
+      <div class="section-heading"><h2 id="pipeline-title">JOIN THE PURGE<span class="accent">.</span></h2><p>We’re here for developers who care about how a build plays, not how long it took to type.</p></div>
+      <ol class="pipeline-grid"><li><span class="mono">01 / DIRECT</span><h3>One prompt. One task.</h3><p>Human design briefs set the constraints. GPT-6-Luna, Roqer, and procedural tooling fit into small, reviewable tasks.</p></li><li><span class="mono">02 / VERIFY</span><h3>Keep the vault clean.</h3><p>Review asset provenance, remove unwanted scripts, and validate rigs and materials before import.</p></li><li><span class="mono">03 / TEST</span><h3>Put it in players’ hands.</h3><p>Play the build live, measure what happens, and patch against the evidence.</p></li></ol>
+      <div class="community">
+        <h3>Studio channels</h3>
+        <ul><li><a class="button secondary" id="discord-link" hidden>Discord <span aria-hidden="true">↗</span></a><span class="channel-status" id="discord-status">Discord — link not published</span></li><li><a class="button secondary" id="group-link" hidden>Roblox Group <span aria-hidden="true">↗</span></a><span class="channel-status" id="group-status">Roblox Group — link not published</span></li><li><a class="button primary" id="play-link" hidden>Launch Copperfield on Roblox <span aria-hidden="true">↗</span></a><span class="channel-status" id="play-status">Copperfield — play link not published</span></li></ul>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="shell mono"><span>© 2026 ANTI PENCILSLOP // BUILT WITHOUT MERCY FOR LEGACY WORKFLOWS</span><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div></footer>
+  <noscript><p class="shell noscript">JavaScript is off. The page is readable, but the interactive previews and detector require JavaScript.</p></noscript>
+</body>
+</html>
