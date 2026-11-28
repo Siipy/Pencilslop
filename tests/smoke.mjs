@@ -80,7 +80,17 @@ try {
     symptoms.forEach(input => input.click());
     check($('#threat-meter').value === 0, 'detector reset');
     check($$('a[href^="#"]').every(link => document.getElementById(link.hash.slice(1))), 'anchor targets');
-    return 'All 8 theaters, 5 ordnance choices, detector states, anchors, SVG and reduced motion passed.';
+    const destinations = {
+      discord: 'https://discord.gg/ew92V7w5xU',
+      group: 'https://www.roblox.com/communities/570581477/Anti-pencil-slop-studios#!/about',
+      play: 'https://www.roblox.com/games/117288602894424/Copperfield#!'
+    };
+    Object.entries(destinations).forEach(([id, url]) => {
+      const link = $('#' + id + '-link');
+      check(link.href === url && !link.hidden && $('#' + id + '-status').hidden, id + ' published destination');
+    });
+    check($('[data-destination="play"]').href === destinations.play, 'hero play destination');
+    return 'All 8 theaters, 5 ordnance choices, detector states, site links, SVG and reduced motion passed.';
   })()`);
   console.log(report);
   for (const width of [1440, 1024, 800, 768, 688, 687, 430, 375, 320]) {

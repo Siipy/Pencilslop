@@ -1,7 +1,11 @@
 'use strict';
 
 // Publish only verified studio destinations. Empty entries render as unpublished.
-const studioLinks = Object.freeze({ discord: '', group: '', play: '' });
+const studioLinks = Object.freeze({
+  discord: 'https://discord.gg/ew92V7w5xU',
+  group: 'https://www.roblox.com/communities/570581477/Anti-pencil-slop-studios#!/about',
+  play: 'https://www.roblox.com/games/117288602894424/Copperfield#!'
+});
 const byId = (id) => document.getElementById(id);
 const setText = (id, value) => { byId(id).textContent = value; };
 
