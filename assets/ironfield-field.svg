@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540">
+  <defs>
+    <linearGradient id="if-sky" x2="0" y2="1"><stop stop-color="#0d131b"/><stop offset=".6" stop-color="#29343f"/><stop offset="1" stop-color="#55606a"/></linearGradient>
+    <linearGradient id="if-ground" x2="0" y2="1"><stop stop-color="#38413f"/><stop offset="1" stop-color="#11161c"/></linearGradient>
+    <radialGradient id="if-shade"><stop offset=".45" stop-color="#080b10" stop-opacity="0"/><stop offset="1" stop-color="#080b10" stop-opacity=".66"/></radialGradient>
+    <radialGradient id="if-cone" cx="0" cy=".5" r="1"><stop stop-color="#00e5ff" stop-opacity=".28"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="if-cone-red" cx="1" cy=".5" r="1"><stop stop-color="#ff5a4e" stop-opacity=".26"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient>
+    <pattern id="if-scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5h4" stroke="#080b10" opacity=".2"/></pattern>
+    <pattern id="if-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#8fd9e8" stroke-opacity=".07"/></pattern>
+    <!-- Low-poly main battle tank, facing right -->
+    <g id="if-tank"><path fill="#232a31" d="M0 22 8 10h70l10 12-8 10H8Z"/><path fill="#3a454e" d="M8 10h70l-6-6H16Z"/><path fill="#2d363e" d="M24 4 32-6h26l8 10Z"/><path fill="#46525c" d="M32-6h26l-4-5H36Z"/><path fill="#1a2026" d="M58-2h46v4H58Z"/><g fill="#12171c"><circle cx="16" cy="26" r="5"/><circle cx="32" cy="27" r="5"/><circle cx="48" cy="27" r="5"/><circle cx="64" cy="27" r="5"/><circle cx="78" cy="25" r="4"/></g></g>
+    <!-- Low-poly SHORAD carrier with radar mast and launcher box -->
+    <g id="if-shorad"><path fill="#252c33" d="M0 22 6 10h66l8 12-6 10H6Z"/><path fill="#3b464f" d="M6 10h66l-5-5H11Z"/><path fill="#2c353d" d="M22 5h30v-12H26Z"/><path fill="#46525c" d="m52-7 18-10 4 6-18 10Z"/><path stroke="#5d6a74" stroke-width="2" d="M30-7v-18m-8 0h16" fill="none"/><g fill="#12171c"><circle cx="14" cy="26" r="5"/><circle cx="30" cy="27" r="5"/><circle cx="46" cy="27" r="5"/><circle cx="62" cy="26" r="5"/></g></g>
+    <!-- Low-poly self-propelled howitzer -->
+    <g id="if-spg"><path fill="#252c33" d="M0 22 6 10h74l8 12-6 10H6Z"/><path fill="#3b464f" d="M6 10h74l-5-5H11Z"/><path fill="#2f3840" d="M14 5h44V-9H18Z"/><path fill="#1a2026" d="m50-6 52-26 3 5-52 26Z"/><g fill="#12171c"><circle cx="16" cy="26" r="5"/><circle cx="34" cy="27" r="5"/><circle cx="52" cy="27" r="5"/><circle cx="70" cy="26" r="5"/></g></g>
+  </defs>
+  <path fill="url(#if-sky)" d="M0 0h860v540H0z"/>
+  <path fill="#47515a" d="m0 238 84-42 66 18 92-64 74 40 58-22 96 66 88-58 70 30 98-52 134 78v66H0Z"/>
+  <path fill="#3a4349" d="m0 262 120-36 60 22 116-48 84 52 72-12 110 38 90-46 104 28 104-34v96H0Z"/>
+  <path fill="#2f3638" d="m0 286 140-20 96 18 130-26 118 22 128-14 120 16 128-24v120H0Z"/>
+  <path fill="url(#if-ground)" d="m0 312 180-14 160 16 150-12 170 14 200-10v234H0Z"/>
+  <g fill="#262d31" opacity=".9"><path d="m0 362 120-24 90 10 40 30-140 26L0 412Z"/><path d="m560 352 150-22 150 12v60l-200 10-100-30Z"/><path d="m210 452 180-40 170 20 90 40-60 68H180Z"/></g>
+  <g fill="#1d2328"><path d="m70 340 14-26 14 26Zm30 4 10-20 10 20Zm660-6 12-22 12 22Zm-26 6 10-18 10 18Zm-332 64 12-24 12 24Zm24 4 9-18 9 18Z"/></g>
+  <path fill="url(#if-grid)" d="M0 300h860v240H0z"/>
+  <path fill="url(#if-cone)" d="M196 388 520 300v170Z"/>
+  <path fill="url(#if-cone-red)" d="M640 352 330 300v130Z"/>
+  <g transform="translate(120 368)"><use href="#if-tank"/></g>
+  <g transform="translate(60 418) scale(.86)"><use href="#if-shorad"/></g>
+  <g transform="translate(206 432) scale(.92)"><use href="#if-spg"/></g>
+  <g transform="translate(718 346) scale(-.8 .8)"><use href="#if-tank"/></g>
+  <g transform="translate(796 392) scale(-.74 .74)"><use href="#if-shorad"/></g>
+  <g transform="translate(690 300) scale(-.6 .6)"><use href="#if-spg"/></g>
+  <g fill="none" stroke-width="1.5">
+    <path stroke="#00e5ff" stroke-opacity=".55" stroke-dasharray="4 6" d="M196 386 600 330"/>
+    <path stroke="#ff5a4e" stroke-opacity=".5" stroke-dasharray="4 6" d="M650 350 260 404"/>
+    <path stroke="#ffb36b" stroke-opacity=".55" d="M296 404q150-210 360-90"/>
+    <path stroke="#00e5ff" stroke-opacity=".5" d="M110 404q80-200 210-280"/>
+    <circle cx="656" cy="316" r="16" stroke="#ffb36b" stroke-opacity=".7" stroke-dasharray="2 4"/>
+  </g>
+  <path fill="#9aa6ae" d="m520 120 20-4 22 6-20 4Zm-8 2 12 3-12 3Z" opacity=".75"/>
+  <path fill="url(#if-shade)" d="M0 0h860v540H0z"/><path fill="url(#if-scan)" d="M0 0h860v540H0z"/>
+  <g fill="none" stroke="#88e7ec" opacity=".55"><path d="M36 92V54h38m712 0h38v38M36 435v38h38m712 0h38v-38" stroke-width="2"/><path d="M55 158h10m-10 18h6m-6 18h10m-10 18h6m-6 18h10m-10 18h6m-6 18h10"/></g>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".6">
+    <text x="94" y="78" fill="#00e5ff" fill-opacity=".8">AEGIS BG // 1-ARM</text>
+    <text x="766" y="78" fill="#ff5a4e" fill-opacity=".8" text-anchor="end">OPFOR BG // 3-GDS</text>
+    <text x="664" y="296" fill="#ffb36b" fill-opacity=".8">FIRE MISSION</text>
+  </g>
+</svg>

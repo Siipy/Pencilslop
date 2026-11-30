@@ -1,10 +1,17 @@
 'use strict';
 
 // Publish only verified studio destinations. Empty entries render as unpublished.
+// TODO: add the TikTok profile URL and the Ironfield experience URL once they are public.
 const studioLinks = Object.freeze({
   discord: 'https://discord.gg/ew92V7w5xU',
   group: 'https://www.roblox.com/communities/570581477/Anti-pencil-slop-studios#!/about',
-  play: 'https://www.roblox.com/games/117288602894424/Copperfield#!'
+  tiktok: '',
+  play: 'https://www.roblox.com/games/117288602894424/Copperfield#!',
+  ironfield: ''
+});
+const allowedHosts = Object.freeze({
+  discord: ['discord.gg', 'discord.com'],
+  tiktok: ['tiktok.com', 'www.tiktok.com']
 });
 const byId = (id) => document.getElementById(id);
 const setText = (id, value) => { byId(id).textContent = value; };
@@ -29,6 +36,7 @@ const ordnance = [
 ];
 
 function setupChoices(id, render) {
+  if (!byId(id)) return;
   const buttons = [...byId(id).querySelectorAll('button')];
   function select(index) {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
@@ -80,9 +88,23 @@ setupChoices('ordnance-controls', (index) => {
   byId('blast-ring').style.setProperty('--blast', `${12 + item.radius * 5}%`);
 });
 
+// Faction toggles on the flagship cards: each card swaps its AEGIS / OPFOR briefing.
+document.querySelectorAll('.game-card').forEach((card) => {
+  const buttons = [...card.querySelectorAll('.faction-toggle button')];
+  const panels = [...card.querySelectorAll('.faction-panel')];
+  function show(faction) {
+    card.dataset.faction = faction;
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.faction === faction)));
+    panels.forEach((panel) => { panel.hidden = panel.dataset.faction !== faction; });
+  }
+  buttons.forEach((button) => button.addEventListener('click', () => show(button.dataset.faction)));
+  show('aegis');
+});
+
 const symptoms = [...document.querySelectorAll('.audit input[type="checkbox"]')];
-const diagnoses = ['PURE AI-DIRECTED', 'TRACE PENCILSLOP', 'LEGACY WORKFLOW DETECTED', 'CRITICAL PENCILSLOP', 'TERMINAL PENCILSLOP'];
+const diagnoses = ['HIGH-CRAFT BUILD', 'TRACE PENCILSLOP', 'LEGACY WORKFLOW DETECTED', 'CRITICAL PENCILSLOP', 'TERMINAL PENCILSLOP'];
 function updateAudit() {
+  if (!byId('threat-meter')) return;
   const count = symptoms.filter((input) => input.checked).length;
   const score = count * 25;
   const meter = byId('threat-meter');
@@ -98,7 +120,7 @@ updateAudit();
 
 const menu = document.querySelector('.menu-toggle');
 const nav = byId('site-nav');
-const compact = matchMedia('(max-width: 56rem)');
+const compact = matchMedia('(max-width: 72rem)');
 function syncMenu() {
   if (!compact.matches && document.activeElement === menu) nav.querySelector('a').focus();
   menu.hidden = !compact.matches;
@@ -129,24 +151,23 @@ syncMenu();
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const telemetry = byId('telemetry-control');
-const samples = [[98.4, 12.6], [98.6, 12.8], [98.5, 12.7], [98.8, 13.1], [98.7, 12.9]];
+const samples = [98.4, 98.6, 98.5, 98.8, 98.7];
 let timer;
 let paused = false;
 let sample = 0;
 function syncTelemetry() {
   clearInterval(timer);
+  if (!telemetry) return;
   telemetry.hidden = reduceMotion.matches;
   telemetry.textContent = paused ? 'Resume' : 'Pause';
   setText('telemetry-mode', paused && !reduceMotion.matches ? 'SIM PAUSED' : 'SIMULATED');
   if (paused || document.hidden || reduceMotion.matches) return;
   timer = setInterval(() => {
     sample = (sample + 1) % samples.length;
-    const [purged, velocity] = samples[sample];
-    setText('purged', `${purged.toFixed(1)}%`);
-    setText('velocity', `${velocity.toFixed(1)}×`);
+    setText('purged', `${samples[sample].toFixed(1)}%`);
   }, 4200);
 }
-telemetry.addEventListener('click', () => { paused = !paused; syncTelemetry(); });
+telemetry?.addEventListener('click', () => { paused = !paused; syncTelemetry(); });
 document.addEventListener('visibilitychange', syncTelemetry);
 reduceMotion.addEventListener('change', syncTelemetry);
 syncTelemetry();
@@ -159,18 +180,21 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.section-heading, .comparison, .theater, .features, .ordnance, .audit, .pipeline-grid').forEach((element) => observer.observe(element));
+  document.querySelectorAll('.section-heading, .comparison, .game-card, .theater, .features, .ordnance, .timeline, .audit, .pipeline-grid, .roster-controls').forEach((element) => observer.observe(element));
 }
 
 for (const [channel, value] of Object.entries(studioLinks)) {
   if (!value) continue;
   let destination;
   try { destination = new URL(value); } catch { continue; }
-  const allowedHosts = channel === 'discord' ? ['discord.gg', 'discord.com'] : ['roblox.com', 'www.roblox.com'];
-  if (destination.protocol !== 'https:' || !allowedHosts.includes(destination.hostname)) continue;
+  const hosts = allowedHosts[channel] || ['roblox.com', 'www.roblox.com'];
+  if (destination.protocol !== 'https:' || !hosts.includes(destination.hostname)) continue;
   const link = byId(`${channel}-link`);
-  link.href = destination.href;
-  link.hidden = false;
-  byId(`${channel}-status`).hidden = true;
+  if (link) {
+    link.href = destination.href;
+    link.hidden = false;
+    link.rel = 'noopener';
+    byId(`${channel}-status`).hidden = true;
+  }
   document.querySelectorAll(`[data-destination="${channel}"]`).forEach((cta) => { cta.href = destination.href; });
 }

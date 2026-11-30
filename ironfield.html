@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Ironfield unit roster: 19 AEGIS and OPFOR units across armor, IFV, SHORAD, artillery, logistics, helicopters, strike jets, and infantry.">
+  <title>Ironfield Unit Roster — Anti Pencilslop</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="ironfield.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="page-roster">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Anti Pencilslop home">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M14 4H4v10m22-10h10v10M4 26v10h10m22-10v10H26" stroke="currentColor" stroke-width="2"/><path d="m11 24 14-14 5 5-14 14-7 2 2-7Z" stroke="currentColor" stroke-width="2"/><path d="m9 9 22 22" stroke="#0b0e12" stroke-width="5"/><path d="m9 9 22 22" stroke="currentColor" stroke-width="2"/></svg>
+        <span>ANTI <strong>PENCILSLOP</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="index.html#manifesto">Manifesto</a><a href="index.html#flagships">Flagships</a><a href="index.html#copperfield">Copperfield</a><a href="index.html#ironfield">Ironfield</a><a href="#roster" aria-current="page">Unit Roster</a><a href="index.html#devlog">Devlog</a><a class="button nav-cta" href="index.html#join">Join the Studio <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero roster-hero" id="top" aria-labelledby="roster-title">
+      <div class="shell">
+        <div class="hero-meta mono"><span><i class="signal"></i> IRONFIELD // UNIT DATABASE</span><span><span class="status-badge status-dev">In Active Development</span></span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> FLAGSHIP 02 // MODERN MILITARY RTS</p>
+            <h1 id="roster-title">IRONFIELD<br> UNIT <em>ROSTER</em><span class="accent">.</span></h1>
+            <p class="lede">Nineteen battlefield roles across eight classes. Every slot has an <strong>AEGIS</strong> answer and an <strong>OPFOR</strong> answer built around the same job and different doctrine. Filter by role, switch factions, and compare their tactical ratings.</p>
+            <div class="actions"><a class="button primary" href="#roster">Browse units <span aria-hidden="true">↓</span></a><a class="button secondary" href="index.html#ironfield">Ironfield overview <span aria-hidden="true">←</span></a></div>
+          </div>
+          <figure class="hero-display">
+            <figcaption class="frame-caption mono"><span><i class="signal"></i> FIELD FEED // IF-01</span><span>CONCEPT ART</span></figcaption>
+            <div class="hero-image"><img src="assets/ironfield-field.svg" alt="" width="860" height="540" fetchpriority="high"><div class="image-label mono"><span>AEGIS VS OPFOR</span><span>BATTLEGROUP CONTACT</span></div></div>
+            <div class="terminal mono" aria-label="Roster summary">
+              <div class="terminal-head"><span>▸ ROSTER SUMMARY</span><span>PROVISIONAL</span></div>
+              <dl><div><dt>Units / faction</dt><dd>19</dd></div><div><dt>Classes</dt><dd>08</dd></div><div><dt>Ratings</dt><dd>04</dd></div></dl>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="roster" aria-labelledby="roster-heading">
+      <p class="eyebrow"><span></span> TACTICAL UNIT &amp; FACTION DATABASE</p>
+      <div class="section-heading"><h2 id="roster-heading">ORDER OF BATTLE<span class="accent">.</span></h2><p>Ratings run from 1 to 10. <strong>Armor</strong> is survivability, <strong>Firepower</strong> is damage output, <strong>Mobility</strong> is speed and terrain handling, and <strong>Optics</strong> is how far the unit spots along line of sight.</p></div>
+      <p class="data-notice mono" role="note"><span>PROVISIONAL DATA</span> Unit designations are working names, and every rating is a placeholder balance value until the playable milestone locks the numbers.</p>
+      <div class="roster-controls">
+        <div class="control-group"><p class="mono control-label" id="filters-label">ROLE FILTER</p><div class="chip-row" id="roster-filters" role="group" aria-labelledby="filters-label"></div></div>
+        <div class="control-group"><p class="mono control-label" id="factions-label">FACTION VIEW</p><div class="chip-row faction-view" id="roster-factions" role="group" aria-labelledby="factions-label"><button type="button" data-view="compare" aria-pressed="true">Compare</button><button type="button" data-view="aegis" aria-pressed="false">AEGIS</button><button type="button" data-view="opfor" aria-pressed="false">OPFOR</button></div></div>
+      </div>
+      <p class="roster-count mono" id="roster-count" aria-live="polite">19 UNITS</p>
+      <div class="roster-grid" id="roster-grid" data-view="compare"></div>
+      <noscript><p class="noscript">JavaScript is off. Turn it on to load the interactive unit database.</p></noscript>
+    </section>
+
+    <section class="section pipeline" aria-labelledby="roster-next-title"><div class="shell">
+      <div class="section-heading"><h2 id="roster-next-title">FOLLOW THE BUILD<span class="accent">.</span></h2><p>Ironfield is in active development. Track the 3D asset pipeline and combat systems in the devlog, and join the studio channels for early looks.</p></div>
+      <div class="actions"><a class="button primary" href="index.html#devlog">Read the devlog <span aria-hidden="true">→</span></a><a class="button secondary" href="index.html#join">Studio channels <span aria-hidden="true">→</span></a><a class="button ghost" href="index.html#copperfield">Play Copperfield <span aria-hidden="true">→</span></a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="shell mono"><span>© 2026 ANTI PENCILSLOP // IRONFIELD UNIT DATABASE</span><span class="footer-links"><a href="index.html">STUDIO HOME</a><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></span></div></footer>
+</body>
+</html>
