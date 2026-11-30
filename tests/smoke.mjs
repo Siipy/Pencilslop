@@ -89,15 +89,31 @@ try {
       const link = $('#' + id + '-link');
       check(link.href === url && !link.hidden && $('#' + id + '-status').hidden, id + ' published destination');
     });
-    check($('[data-destination="play"]').href === destinations.play, 'hero play destination');
-    return 'All 8 theaters, 5 ordnance choices, detector states, site links, SVG and reduced motion passed.';
+    check($$('[data-destination="play"]').every(cta => cta.href === destinations.play), 'play CTAs use the published destination');
+    ['tiktok', 'ironfield'].forEach(id => check($('#' + id + '-link').hidden && !$('#' + id + '-status').hidden, id + ' placeholder stays unpublished'));
+    $$('.game-card').forEach(card => {
+      const [aegis, opfor] = card.querySelectorAll('.faction-toggle button');
+      const panel = f => card.querySelector('.faction-panel[data-faction="' + f + '"]');
+      check(!panel('aegis').hidden && panel('opfor').hidden, 'AEGIS briefing shown first');
+      opfor.click();
+      check(card.dataset.faction === 'opfor' && panel('aegis').hidden && !panel('opfor').hidden && opfor.getAttribute('aria-pressed') === 'true', 'OPFOR toggle');
+      aegis.click();
+      check(card.dataset.faction === 'aegis' && !panel('aegis').hidden, 'AEGIS toggle');
+    });
+    check($$('.game-card .status-badge').map(b => b.textContent).join('|') === 'Playable Milestone|In Active Development', 'status badges');
+    check($$('.timeline li').length === 5, 'devlog timeline');
+    return 'All 8 theaters, 5 ordnance choices, 2 faction toggles, detector states, site links, SVG and reduced motion passed.';
   })()`);
   console.log(report);
-  for (const width of [1440, 1024, 800, 768, 688, 687, 430, 375, 320]) {
-    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
-    await wait(50);
-    assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('main h1, main h2')].every(el => el.scrollWidth <= el.clientWidth + 2)`), true, `No layout overflow at ${width}px`);
+  const widths = [1440, 1160, 1024, 992, 800, 768, 688, 687, 430, 375, 320];
+  async function checkWidths(page) {
+    for (const width of widths) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      await wait(50);
+      assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('main h1, main h2, main h3, main h4')].every(el => el.scrollWidth <= el.clientWidth + 2)`), true, `No layout overflow on ${page} at ${width}px`);
+    }
   }
+  await checkWidths('index.html');
   assert.deepEqual(await evaluate(`(() => {
     const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('nav');
     menu.click(); const opened = getComputedStyle(nav).display !== 'none';
@@ -115,8 +131,48 @@ try {
   })()`), true);
   await wait(4500);
   assert.equal(await evaluate(`document.querySelector('#purged').textContent !== '98.4%'`), true);
+  await send('Emulation.clearDeviceMetricsOverride');
+  await motion('reduce');
+  await send('Page.navigate', { url: new URL('../ironfield.html', import.meta.url).href });
+  for (let i = 0; i < 65; i++) {
+    if (await evaluate(`document.querySelectorAll('.unit-card').length > 0 && !!document.querySelector('.hero-image img').naturalWidth`)) break;
+    await wait(100);
+  }
+  console.log(await evaluate(`(() => {
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    function check(test, label) { if (!test) throw Error(label); }
+    const visible = () => $$('.unit-card').filter(card => !card.hidden);
+    check($('.hero-image img').naturalWidth === 860, 'Ironfield SVG loaded');
+    check($$('.unit-card').length === 19, '19 units');
+    check($$('.unit-card .variant').length === 38, 'AEGIS and OPFOR variant per unit');
+    check($$('.stat-bars div').length === 38 * 4, 'four ratings per variant');
+    const filters = $$('#roster-filters button');
+    check(filters.length === 9, 'All + 8 role filters');
+    const expected = { all: 19, armor: 3, ifv: 3, shorad: 2, artillery: 3, logistics: 2, helicopters: 2, jets: 2, infantry: 2 };
+    filters.forEach(button => {
+      button.click();
+      const count = visible().length;
+      check(count === expected[button.dataset.filter], 'filter ' + button.dataset.filter);
+      check(visible().every(card => button.dataset.filter === 'all' || card.dataset.category === button.dataset.filter), 'filter match ' + button.dataset.filter);
+      check($('#roster-count').textContent.startsWith('SHOWING ' + String(count).padStart(2, '0') + ' / 19'), 'roster count');
+      check(filters.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1, 'one active filter');
+    });
+    filters[0].click();
+    const views = $$('#roster-factions button');
+    const shown = f => getComputedStyle(visible()[0].querySelector('.variant-' + f)).display !== 'none';
+    views.forEach(button => {
+      button.click();
+      const view = button.dataset.view;
+      check($('#roster-grid').dataset.view === view, 'faction view ' + view);
+      check(shown('aegis') === (view !== 'opfor') && shown('opfor') === (view !== 'aegis'), 'faction visibility ' + view);
+    });
+    views[0].click();
+    check($$('a[href^="#"]').every(link => document.getElementById(link.hash.slice(1))), 'roster anchor targets');
+    return 'Roster: 19 units, 9 filters, 3 faction views passed.';
+  })()`));
+  await checkWidths('ironfield.html');
   assert.deepEqual(errors, []);
-  console.log('Nine widths (320–1440px), menu keyboard behavior and live telemetry passed with no JS exceptions.');
+  console.log('Eleven widths (320–1440px) on both pages, menu keyboard behavior and live telemetry passed with no JS exceptions.');
 } finally {
   socket?.close();
   chrome.kill();

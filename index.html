@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0c10">
-  <meta name="description" content="Anti Pencilslop is an AI-native Roblox development studio and the team behind Copperfield, a combined-arms tactical sandbox.">
-  <title>Anti Pencilslop — Eradicate the Boilerplate</title>
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Anti Pencilslop is a Roblox studio building high-craft, systems-heavy tactical games: Copperfield, a combined-arms shooter, and Ironfield, a large-scale modern military RTS.">
+  <title>Anti Pencilslop — High-Craft Tactical Roblox Games</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,53 +18,89 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Anti Pencilslop home">
-        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M14 4H4v10m22-10h10v10M4 26v10h10m22-10v10H26" stroke="currentColor" stroke-width="2"/><path d="m11 24 14-14 5 5-14 14-7 2 2-7Z" stroke="currentColor" stroke-width="2"/><path d="m9 9 22 22" stroke="#0a0c10" stroke-width="5"/><path d="m9 9 22 22" stroke="currentColor" stroke-width="2"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M14 4H4v10m22-10h10v10M4 26v10h10m22-10v10H26" stroke="currentColor" stroke-width="2"/><path d="m11 24 14-14 5 5-14 14-7 2 2-7Z" stroke="currentColor" stroke-width="2"/><path d="m9 9 22 22" stroke="#0b0e12" stroke-width="5"/><path d="m9 9 22 22" stroke="currentColor" stroke-width="2"/></svg>
         <span>ANTI <strong>PENCILSLOP</strong></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
       <nav id="site-nav" aria-label="Main navigation">
-        <a href="#manifesto">Manifesto</a><a href="#problem">The Problem</a><a href="#arsenal">Our Arsenal</a><a href="#copperfield">Copperfield</a><a class="button nav-cta" href="#join">Join the Purge <span aria-hidden="true">↗</span></a>
+        <a href="#manifesto">Manifesto</a><a href="#flagships">Flagships</a><a href="#copperfield">Copperfield</a><a href="#ironfield">Ironfield</a><a href="ironfield.html">Unit Roster</a><a href="#devlog">Devlog</a><a class="button nav-cta" href="#join">Join the Studio <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell">
-        <div class="hero-meta mono"><span><i class="signal"></i> SYSTEM ONLINE</span><span>SYS.VER // 2026.11</span></div>
+        <div class="hero-meta mono"><span><i class="signal"></i> SYSTEM ONLINE</span><span>2 FLAGSHIPS // SYS.VER 2026.11</span></div>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span></span> ROBLOX STUDIO // AI-NATIVE GAME ENGINEERING</p>
-            <h1 id="hero-title">THE ERA OF<br> MANUAL<br> <em>PENCILSLOP</em><br> IS OVER<span class="accent">.</span></h1>
-            <p class="lede">Manual-only workflows burn months on boilerplate. We put human vision in charge of AI tooling to build combined-arms systems, custom ballistics, and dense combat theaters. The target: <strong>10× iteration velocity.</strong></p>
-            <div class="actions"><a class="button primary" href="#copperfield" data-destination="play">Play Copperfield <span aria-hidden="true">↗</span></a><a class="button secondary" href="#manifesto">Read the Manifesto <span aria-hidden="true">↓</span></a></div>
+            <p class="eyebrow"><span></span> ROBLOX STUDIO // HIGH-CRAFT TACTICAL GAMES</p>
+            <h1 id="hero-title">REAL DEPTH.<br> REAL SYSTEMS.<br> ZERO <em>PENCILSLOP</em><span class="accent">.</span></h1>
+            <p class="lede">Anti Pencilslop builds systems-heavy military games on Roblox: real tactical depth, custom audio, and handmade assets, with <strong>no low-effort templates.</strong> Two flagships are in the field: <strong>Copperfield</strong> and <strong>Ironfield</strong>.</p>
+            <div class="actions"><a class="button primary" href="#copperfield" data-destination="play">Play Copperfield <span aria-hidden="true">↗</span></a><a class="button secondary" href="ironfield.html">Ironfield Unit Roster <span aria-hidden="true">→</span></a><a class="button ghost" href="#manifesto">Read the Manifesto <span aria-hidden="true">↓</span></a></div>
           </div>
           <figure class="hero-display">
             <figcaption class="frame-caption mono"><span><i class="signal"></i> FIELD FEED // 01</span><span>SECTOR: CF-01</span></figcaption>
             <div class="hero-image"><img src="assets/field.svg" alt="" width="860" height="540" fetchpriority="high"><div class="image-label mono"><span>01 / COPPERFIELD</span><span>THEATER RECON</span></div></div>
             <div class="terminal mono" aria-label="Simulated studio telemetry">
-              <div class="terminal-head"><span>▸ ERADICATION TELEMETRY</span><button id="telemetry-control" type="button" hidden>Pause</button><span id="telemetry-mode">SIMULATED</span></div>
-              <dl><div><dt>Boilerplate purged</dt><dd id="purged">98.4%</dd></div><div><dt>Iteration velocity</dt><dd id="velocity">12.6×</dd></div><div><dt>Active theaters</dt><dd>08</dd></div></dl>
+              <div class="terminal-head"><span>▸ STUDIO TELEMETRY</span><button id="telemetry-control" type="button" hidden>Pause</button><span id="telemetry-mode">SIMULATED</span></div>
+              <dl><div><dt>Boilerplate purged</dt><dd id="purged">98.4%</dd></div><div><dt>CF theaters</dt><dd>08</dd></div><div><dt>IF units</dt><dd>19</dd></div></dl>
             </div>
           </figure>
         </div>
-        <div class="hero-footer mono"><span><i class="signal signal-orange"></i> STATUS: PENCILSLOP ERADICATION IN PROGRESS</span><a href="#manifesto">SCROLL FOR BRIEFING <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-footer mono"><span><i class="signal signal-orange"></i> STATUS: COPPERFIELD PLAYABLE // IRONFIELD IN ACTIVE DEVELOPMENT</span><a href="#manifesto">SCROLL FOR BRIEFING <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
 
     <section class="section shell" id="manifesto" aria-labelledby="manifesto-title">
       <p class="eyebrow"><span></span> 01 / THE MANIFESTO</p>
-      <div class="section-heading"><h2 id="manifesto-title">WHY PENCILSLOP<br> MUST DIE<span class="accent">.</span></h2><p>The enemy isn't craftsmanship. It's making good developers spend six months on work that should take six playtests. Humans set the taste, constraints, and standards. AI clears the repetitive work out of the way.</p></div>
-      <div class="comparison" id="problem">
-        <article><p class="card-tag mono"><span>01 / ARCHITECTURE</span><span aria-hidden="true">⌘</span></p><h3>Build systems,<br> not spaghetti.</h3><dl><dt>Legacy pencilslop</dt><dd>Hardcoded scripts that break when a second vehicle enters the build.</dd><dt>Anti Pencilslop</dt><dd>Small, reviewable Luau modules with clear interfaces and AI-assisted scaffolding.</dd></dl></article>
-        <article><p class="card-tag mono"><span>02 / ASSET FIDELITY</span><span aria-hidden="true">◇</span></p><h3>Retire the<br> gray boxes.</h3><dl><dt>Legacy pencilslop</dt><dd>Blocky placeholders that survive all the way to the public build.</dd><dt>Anti Pencilslop</dt><dd>Reviewed asset vaults with rigged models, working animation, and consistent materials.</dd></dl></article>
-        <article><p class="card-tag mono"><span>03 / ITERATION SPEED</span><span aria-hidden="true">↯</span></p><h3>Ship the patch.<br> Run it again.</h3><dl><dt>Legacy pencilslop</dt><dd>Six months to get the basics on screen. Another sprint to center the HUD.</dd><dt>Anti Pencilslop</dt><dd>Short playtest-to-patch loops. Fix what players feel, then measure it again.</dd></dl></article>
+      <div class="section-heading"><h2 id="manifesto-title">NO TEMPLATES.<br> NO SHORTCUTS<span class="accent">.</span></h2><p>“Pencilslop” is the low-effort Roblox game: a free-model template, a stock sound pack, and one mechanic that stops at the first gunfight. We build the opposite: games with systems that interact, decisions that matter, and craft you can hear and see.</p></div>
+      <div class="comparison tenets" id="problem">
+        <article><p class="card-tag mono"><span>01 / SYSTEMS</span><span aria-hidden="true">⌘</span></p><h3>Systems,<br> not scripts.</h3><dl><dt>Pencilslop</dt><dd>Hardcoded scripts that break when a second vehicle enters the build.</dd><dt>Anti Pencilslop</dt><dd>Small, reviewable Luau modules for ballistics, spotting, and supply that work together.</dd></dl></article>
+        <article><p class="card-tag mono"><span>02 / TACTICAL DEPTH</span><span aria-hidden="true">◎</span></p><h3>Every choice<br> has a counter.</h3><dl><dt>Pencilslop</dt><dd>One best weapon, one best route, one way to play.</dd><dt>Anti Pencilslop</dt><dd>Combined arms where armor fears missiles, aircraft fear SHORAD, and everything needs recon.</dd></dl></article>
+        <article><p class="card-tag mono"><span>03 / CUSTOM AUDIO</span><span aria-hidden="true">◈</span></p><h3>Sound you<br> can read.</h3><dl><dt>Pencilslop</dt><dd>The same free gunshot sound in every game on the front page.</dd><dt>Anti Pencilslop</dt><dd>Custom weapon audio and recorded voice-over callouts that carry battlefield information.</dd></dl></article>
+        <article><p class="card-tag mono"><span>04 / ASSET CRAFT</span><span aria-hidden="true">◇</span></p><h3>Retire the<br> gray boxes.</h3><dl><dt>Pencilslop</dt><dd>Blocky placeholders that survive all the way to the public build.</dd><dt>Anti Pencilslop</dt><dd>Custom low-poly vehicles and rigged models with a shared, consistent material palette.</dd></dl></article>
+      </div>
+    </section>
+
+    <section class="section flagships" id="flagships" aria-labelledby="flagships-title">
+      <div class="shell">
+        <p class="eyebrow"><span></span> 02 / FLAGSHIP TITLES</p>
+        <div class="section-heading"><h2 id="flagships-title">TWO FRONTS<span class="accent">.</span></h2><p>One studio, two scales of war. Copperfield puts you in the squad. Ironfield puts you in command of the battlegroup. Both are fought between AEGIS and OPFOR.</p></div>
+        <div class="game-cards">
+          <article class="game-card" id="card-copperfield" aria-labelledby="card-copperfield-title">
+            <header class="game-card-head">
+              <div class="logo-slot" role="img" aria-label="Copperfield logo placeholder"><b>CF</b><small>LOGO SLOT</small></div>
+              <div class="game-card-title"><p class="mono">COMBINED-ARMS TACTICAL SHOOTER</p><h3 id="card-copperfield-title">Copperfield</h3></div>
+              <span class="status-badge status-playable mono">Playable Milestone</span>
+            </header>
+            <figure class="media-slot"><img src="assets/field.svg" alt="Concept illustration of the Copperfield industrial valley theater" width="860" height="540" loading="lazy"><figcaption class="mono"><span>MEDIA SLOT // CF-01</span><span>CONCEPT ART: SWAP FOR GAMEPLAY CAPTURE</span></figcaption></figure>
+            <div class="faction-toggle" role="group" aria-label="Copperfield faction briefing"><button type="button" data-faction="aegis" aria-pressed="true">AEGIS</button><button type="button" data-faction="opfor" aria-pressed="false">OPFOR</button></div>
+            <div class="faction-panel" data-faction="aegis" aria-live="polite"><p><strong>AEGIS coalition.</strong> Fight as a precise, sensor-driven force. Scout with FPV recon drones, call in precision ordnance, and keep CIWS air defenses covering the squad.</p><ul class="mono"><li>FPV &amp; recon drones</li><li>CIWS point air defense</li><li>Precision ordnance tiers</li><li>AI squads: Overwatch &amp; Flankers</li></ul></div>
+            <div class="faction-panel" data-faction="opfor" hidden><p><strong>OPFOR.</strong> Fight with mass and momentum. Push armor and infantry together, saturate objectives with fire, and use one-shot attack drones to break dug-in positions.</p><ul class="mono"><li>One-shot attack drones</li><li>Armor &amp; close air support</li><li>Area-denial ordnance</li><li>AI squads: Pushers &amp; Suppressors</li></ul></div>
+            <dl class="spec-grid mono"><div><dt>Theaters</dt><dd>08</dd></div><div><dt>Ordnance tiers</dt><dd>04</dd></div><div><dt>Squad roles</dt><dd>04</dd></div><div><dt>Platform</dt><dd>Roblox</dd></div></dl>
+            <div class="actions"><a class="button primary" href="#copperfield" data-destination="play">Play on Roblox <span aria-hidden="true">↗</span></a><a class="button secondary" href="#copperfield">Theater briefing <span aria-hidden="true">↓</span></a></div>
+          </article>
+          <article class="game-card" id="card-ironfield" aria-labelledby="card-ironfield-title">
+            <header class="game-card-head">
+              <div class="logo-slot" role="img" aria-label="Ironfield logo placeholder"><b>IF</b><small>LOGO SLOT</small></div>
+              <div class="game-card-title"><p class="mono">LARGE-SCALE MODERN MILITARY RTS</p><h3 id="card-ironfield-title">Ironfield</h3></div>
+              <span class="status-badge status-dev mono">In Active Development</span>
+            </header>
+            <figure class="media-slot"><img src="assets/ironfield-field.svg" alt="Concept illustration of AEGIS and OPFOR armored battlegroups facing each other" width="860" height="540" loading="lazy"><figcaption class="mono"><span>MEDIA SLOT // IF-01</span><span>CONCEPT ART: SWAP FOR GAMEPLAY CAPTURE</span></figcaption></figure>
+            <div class="faction-toggle" role="group" aria-label="Ironfield faction briefing"><button type="button" data-faction="aegis" aria-pressed="true">AEGIS</button><button type="button" data-faction="opfor" aria-pressed="false">OPFOR</button></div>
+            <div class="faction-panel" data-faction="aegis" aria-live="polite"><p><strong>AEGIS battlegroup.</strong> Win the sensor fight. Superior optics and recon spot first, then precision artillery and air strikes punish what they find.</p><ul class="mono"><li>Bastion main battle tanks</li><li>Sentinel line-of-sight scouts</li><li>Canopy mobile SHORAD</li><li>Longbow precision artillery</li></ul></div>
+            <div class="faction-panel" data-faction="opfor" hidden><p><strong>OPFOR battlegroup.</strong> Win the weight-of-fire fight. Heavier salvos, tougher armor, and long-range air defense let it absorb a first strike and keep rolling.</p><ul class="mono"><li>Grom main battle tanks</li><li>Kaskad rocket artillery</li><li>Burya long-range SHORAD</li><li>Strizh attack helicopters</li></ul></div>
+            <dl class="spec-grid mono"><div><dt>Units / faction</dt><dd>19</dd></div><div><dt>Unit classes</dt><dd>08</dd></div><div><dt>Recon</dt><dd>LOS</dd></div><div><dt>Platform</dt><dd>Roblox</dd></div></dl>
+            <div class="actions"><a class="button primary" href="ironfield.html">Open unit roster <span aria-hidden="true">→</span></a><a class="button secondary" href="#ironfield">Systems briefing <span aria-hidden="true">↓</span></a></div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section game-section" id="copperfield" aria-labelledby="game-title">
       <div class="shell">
-        <p class="eyebrow"><span></span> 02 / FLAGSHIP EXPERIENCE</p>
-        <div class="section-heading"><h2 id="game-title">COPPERFIELD<span class="accent">.</span></h2><p>A combined-arms Roblox shooter inspired by BattleBit Remastered. Infantry, armor, aircraft, and AI squads share one battlefield.</p></div>
+        <p class="eyebrow"><span></span> 03 / FLAGSHIP 01 // COPPERFIELD <span class="status-badge status-playable mono">Playable Milestone</span></p>
+        <div class="section-heading"><h2 id="game-title">COPPERFIELD<span class="accent">.</span></h2><p>A combined-arms tactical shooter. AEGIS and OPFOR fight across eight operational theaters with infantry, armor, aircraft, AI squads, drones, and CIWS air defenses on one battlefield.</p></div>
         <div class="theater" aria-label="Combat theater selector">
           <div class="theater-image" id="theater-visual">
             <div class="frame-caption mono"><span><i class="signal"></i> THEATER RECON</span><span id="theater-code">FIELD // 01</span></div>
@@ -79,31 +115,64 @@
         <div class="features" id="arsenal">
           <article><p class="card-tag mono">01 / COMBINED ARMS</p><h3>Ground to air.</h3><p>HK416, M16, Grau, and open-top red dots. Crouch, prone, slide, or double-jump. Crew a tank with a cannon, coaxial MG, and smoke, or fly close air support with an autocannon, rockets, and flares.</p></article>
           <article><p class="card-tag mono">02 / STRIKE &amp; DEFENSE</p><h3>Nothing gets a free hit.</h3><p>Four in-game ordnance tiers take cues from TOW-2B, HELLFIRE, SIDEWINDER, AARGM, TOMAHAWK, MIRV, and B61. CIWS, NASAMS, and SAMP/T are names for competing arcade defense systems.</p></article>
-          <article><p class="card-tag mono">03 / AI SQUADS</p><h3>Give the squad a job.</h3><p>AEGIS vs. OPFOR. Rally with <kbd>G</kbd> and ping with <kbd>Mouse 3</kbd>. Assign Pushers, Flankers, Overwatch, and Suppressors, or scout with FPV drones and deploy one-shot attack drones.</p></article>
+          <article><p class="card-tag mono">03 / AI SQUADS &amp; DRONES</p><h3>Give the squad a job.</h3><p>AEGIS vs. OPFOR. Rally with <kbd>G</kbd> and ping with <kbd>Mouse 3</kbd>. Assign Pushers, Flankers, Overwatch, and Suppressors, or scout with FPV drones and deploy one-shot attack drones.</p></article>
         </div>
         <div class="ordnance">
-          <div class="ordnance-intro"><p class="eyebrow"><span></span> GAME SIM // ORD-01</p><h3>Fire Control</h3><p>Inspect Copperfield’s arcade ordnance. All values are fictional balance stats, in map tiles.</p><div class="ordnance-controls" id="ordnance-controls" role="group" aria-label="Choose ordnance"><button type="button" aria-pressed="true">TOW</button><button type="button" aria-pressed="false">HELLFIRE</button><button type="button" aria-pressed="false">TOMAHAWK</button><button type="button" aria-pressed="false">MIRV</button><button type="button" aria-pressed="false">NUKE</button></div></div>
+          <div class="ordnance-intro"><p class="eyebrow"><span></span> GAME SIM // ORD-01</p><h3>Ordnance progression</h3><p>Unlock heavier ordnance as the match escalates. Inspect Copperfield’s arcade tiers below. All values are fictional balance stats, in map tiles.</p><div class="ordnance-controls" id="ordnance-controls" role="group" aria-label="Choose ordnance"><button type="button" aria-pressed="true">TOW</button><button type="button" aria-pressed="false">HELLFIRE</button><button type="button" aria-pressed="false">TOMAHAWK</button><button type="button" aria-pressed="false">MIRV</button><button type="button" aria-pressed="false">NUKE</button></div></div>
           <div class="ordnance-readout"><div class="ordnance-visual" aria-hidden="true"><span id="blast-ring"></span><b>+</b></div><div class="ordnance-detail" aria-live="polite"><h4 id="ordnance-name">TOW // TIER I</h4><dl><div><dt>Class</dt><dd id="ordnance-class">Precision</dd></div><div><dt>Blast radius</dt><dd id="ordnance-radius">2 map tiles</dd></div><div><dt>Counterplay</dt><dd id="ordnance-counter">Reactive shield pickup</dd></div></dl></div></div>
         </div>
       </div>
     </section>
 
-    <section class="section shell detector" id="detector" aria-labelledby="detector-title">
-      <div><p class="eyebrow"><span></span> 03 / FIELD AUDIT</p><h2 id="detector-title">PENCILSLOP<br> DETECTOR<span class="accent">.</span></h2><p class="lede">Pick the symptoms you’ve seen in a Roblox build. This diagnosis is for laughs, not your performance review.</p></div>
-      <div class="audit"><fieldset><legend class="mono">SELECT OBSERVED SYMPTOMS</legend><label><input type="checkbox" autocomplete="off"> Uses untextured Part boxes for guns</label><label><input type="checkbox" autocomplete="off"> Takes three weeks to center a HUD bar</label><label><input type="checkbox" autocomplete="off"> Refuses AI tooling out of pride</label><label><input type="checkbox" autocomplete="off"> Zero combined-arms ballistics</label></fieldset><div class="audit-result"><label class="mono" for="threat-meter">PENCILSLOP THREAT RATING</label><meter id="threat-meter" min="0" max="100" value="0">0%</meter><output id="threat-output" aria-live="polite"><strong>0%</strong><span>PURE AI-DIRECTED</span></output></div></div>
+    <section class="section ironfield-section" id="ironfield" aria-labelledby="ironfield-title">
+      <div class="shell">
+        <p class="eyebrow"><span></span> 04 / FLAGSHIP 02 // IRONFIELD <span class="status-badge status-dev mono">In Active Development</span></p>
+        <div class="section-heading"><h2 id="ironfield-title">IRONFIELD<span class="accent">.</span></h2><p>A large-scale modern military RTS. Command AEGIS or OPFOR armored battlegroups, screen them with mobile SHORAD, and only hit what your recon can actually see.</p></div>
+        <div class="features ironfield-features">
+          <article><p class="card-tag mono">01 / ARMORED BATTLEGROUPS</p><h3>Command the whole formation.</h3><p>Tanks, IFVs, scouts, artillery, logistics, helicopters, strike jets, and infantry: 19 units per faction across eight classes, each with a clear counter.</p></article>
+          <article><p class="card-tag mono">02 / MOBILE SHORAD</p><h3>Own the sky above you.</h3><p>Gun and missile air defense rolls with the advance. Move it carelessly and enemy helicopters and jets get a free run at your armor.</p></article>
+          <article><p class="card-tag mono">03 / ARTILLERY SUPPORT</p><h3>Fire on what you can see.</h3><p>Howitzers, rocket launchers, and mortars fire missions onto spotted targets. Without a spotter, every shell is a guess.</p></article>
+          <article><p class="card-tag mono">04 / LINE-OF-SIGHT RECON</p><h3>Terrain hides everything.</h3><p>Spotting follows real sightlines over ridges, tree lines, and buildings. Optics ratings decide who sees whom first.</p></article>
+          <article><p class="card-tag mono">05 / CUSTOM LOW-POLY VEHICLES</p><h3>Built in-house.</h3><p>Every vehicle is a custom low-poly model with a shared material palette, readable silhouettes, and performance budgets for large battles.</p></article>
+          <article class="roster-cta"><p class="card-tag mono">06 / UNIT DATABASE</p><h3>See all 19 units.</h3><p>Filter by role, compare AEGIS and OPFOR counterparts side by side, and read armor, firepower, mobility, and optics ratings.</p><a class="button primary" href="ironfield.html">Open the roster <span aria-hidden="true">→</span></a></article>
+        </div>
+      </div>
     </section>
 
+    <section class="section shell devlog" id="devlog" aria-labelledby="devlog-title">
+      <p class="eyebrow"><span></span> 05 / DEVLOG &amp; ROADMAP</p>
+      <div class="section-heading"><h2 id="devlog-title">FIELD LOG<span class="accent">.</span></h2><p>Recent milestones and what’s next across both flagships. We post smaller updates first in the studio channels below.</p></div>
+      <ol class="timeline">
+        <li class="log-done"><p class="log-meta mono"><span class="log-state">SHIPPED</span><span>LOG 01 // COPPERFIELD</span></p><h3>Theater expansion</h3><p>Copperfield grew to eight operational theaters, from the industrial valley to Arctic Fjord, Black Gold, and Basalt Peak, each with its own sightlines and objectives.</p></li>
+        <li class="log-done"><p class="log-meta mono"><span class="log-state">SHIPPED</span><span>LOG 02 // COPPERFIELD</span></p><h3>Voice-over update</h3><p>New recorded VO for squad orders, contact reports, and incoming-ordnance warnings, so you can play by ear and not just by HUD.</p></li>
+        <li class="log-active"><p class="log-meta mono"><span class="log-state">IN PROGRESS</span><span>LOG 03 // IRONFIELD</span></p><h3>3D asset pipeline</h3><p>A custom low-poly vehicle pipeline: modeling, shared materials, and performance budgets so large battlegroups stay smooth on Roblox.</p></li>
+        <li class="log-active"><p class="log-meta mono"><span class="log-state">IN PROGRESS</span><span>LOG 04 // IRONFIELD</span></p><h3>Combat systems</h3><p>Line-of-sight spotting, armor and firepower resolution, SHORAD engagement, and artillery fire missions, built as modules that work together.</p></li>
+        <li class="log-next"><p class="log-meta mono"><span class="log-state">NEXT</span><span>LOG 05 // IRONFIELD</span></p><h3>First playable milestone</h3><p>An AEGIS vs. OPFOR skirmish with the full combat loop: recon, fire missions, air defense, and resupply.</p></li>
+      </ol>
+    </section>
+
+    <section class="section detector-wrap" id="detector" aria-labelledby="detector-title"><div class="shell detector">
+      <div><p class="eyebrow"><span></span> 06 / FIELD AUDIT</p><h2 id="detector-title">PENCILSLOP<br> DETECTOR<span class="accent">.</span></h2><p class="lede">Pick the symptoms you’ve seen in a Roblox build. This diagnosis is for laughs, not your performance review.</p></div>
+      <div class="audit"><fieldset><legend class="mono">SELECT OBSERVED SYMPTOMS</legend><label><input type="checkbox" autocomplete="off"> Uses untextured Part boxes for guns</label><label><input type="checkbox" autocomplete="off"> Same free gunshot sound as every other game</label><label><input type="checkbox" autocomplete="off"> Copied straight from a free-model template</label><label><input type="checkbox" autocomplete="off"> Zero combined-arms ballistics</label></fieldset><div class="audit-result"><label class="mono" for="threat-meter">PENCILSLOP THREAT RATING</label><meter id="threat-meter" min="0" max="100" value="0">0%</meter><output id="threat-output" aria-live="polite"><strong>0%</strong><span>HIGH-CRAFT BUILD</span></output></div></div>
+    </div></section>
+
     <section class="section pipeline" id="join" aria-labelledby="pipeline-title"><div class="shell">
-      <p class="eyebrow"><span></span> 04 / STUDIO PIPELINE</p>
-      <div class="section-heading"><h2 id="pipeline-title">JOIN THE PURGE<span class="accent">.</span></h2><p>We’re here for developers who care about how a build plays, not how long it took to type.</p></div>
-      <ol class="pipeline-grid"><li><span class="mono">01 / DIRECT</span><h3>One prompt. One task.</h3><p>Human design briefs set the constraints. GPT-6-Luna, Roqer, and procedural tooling fit into small, reviewable tasks.</p></li><li><span class="mono">02 / VERIFY</span><h3>Keep the vault clean.</h3><p>Review asset provenance, remove unwanted scripts, and validate rigs and materials before import.</p></li><li><span class="mono">03 / TEST</span><h3>Put it in players’ hands.</h3><p>Play the build live, measure what happens, and patch against the evidence.</p></li></ol>
+      <p class="eyebrow"><span></span> 07 / STUDIO PIPELINE &amp; COMMUNITY</p>
+      <div class="section-heading"><h2 id="pipeline-title">JOIN THE STUDIO<span class="accent">.</span></h2><p>We’re here for players and developers who care about how a build plays, not how fast it was thrown together.</p></div>
+      <ol class="pipeline-grid"><li><span class="mono">01 / DIRECT</span><h3>One brief. One system.</h3><p>Human design briefs set the constraints. Tooling, including AI assistance, fits into small, reviewable tasks.</p></li><li><span class="mono">02 / VERIFY</span><h3>Keep the vault clean.</h3><p>Review asset provenance, remove unwanted scripts, and validate rigs, materials, and audio before import.</p></li><li><span class="mono">03 / TEST</span><h3>Put it in players’ hands.</h3><p>Play the build live, measure what happens, and patch against the evidence.</p></li></ol>
       <div class="community">
         <h3>Studio channels</h3>
-        <ul><li><a class="button secondary" id="discord-link" hidden>Discord <span aria-hidden="true">↗</span></a><span class="channel-status" id="discord-status">Discord — link not published</span></li><li><a class="button secondary" id="group-link" hidden>Roblox Group <span aria-hidden="true">↗</span></a><span class="channel-status" id="group-status">Roblox Group — link not published</span></li><li><a class="button primary" id="play-link" hidden>Launch Copperfield on Roblox <span aria-hidden="true">↗</span></a><span class="channel-status" id="play-status">Copperfield — play link not published</span></li></ul>
+        <ul class="channel-list">
+          <li><a class="button secondary" id="group-link" hidden>Roblox Group <span aria-hidden="true">↗</span></a><span class="channel-status" id="group-status">Roblox Group — link not published</span></li>
+          <li><a class="button secondary" id="discord-link" hidden>Discord <span aria-hidden="true">↗</span></a><span class="channel-status" id="discord-status">Discord — link not published</span></li>
+          <li><a class="button secondary" id="tiktok-link" hidden>TikTok <span aria-hidden="true">↗</span></a><span class="channel-status" id="tiktok-status">TikTok — link coming soon</span></li>
+          <li><a class="button primary" id="play-link" hidden>Launch Copperfield on Roblox <span aria-hidden="true">↗</span></a><span class="channel-status" id="play-status">Copperfield — play link not published</span></li>
+          <li><a class="button primary" id="ironfield-link" hidden>Launch Ironfield on Roblox <span aria-hidden="true">↗</span></a><span class="channel-status" id="ironfield-status">Ironfield — not yet public</span></li>
+        </ul>
       </div>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="shell mono"><span>© 2026 ANTI PENCILSLOP // BUILT WITHOUT MERCY FOR LEGACY WORKFLOWS</span><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div></footer>
-  <noscript><p class="shell noscript">JavaScript is off. The page is readable, but the interactive previews and detector require JavaScript.</p></noscript>
+  <footer class="site-footer"><div class="shell mono"><span>© 2026 ANTI PENCILSLOP // HIGH-CRAFT TACTICAL GAMES ON ROBLOX</span><span class="footer-links"><a href="ironfield.html">IRONFIELD ROSTER</a><a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></span></div></footer>
+  <noscript><p class="shell noscript">JavaScript is off. The page is readable, but the interactive previews, faction toggles, and detector require JavaScript.</p></noscript>
 </body>
 </html>
