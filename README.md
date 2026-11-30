@@ -11,7 +11,7 @@ Shared files: `styles.css`, `app.js` (menu, links, and the index widgets; each o
 
 ## Editing content
 
-- **Community links**: edit `studioLinks` near the top of `app.js`. An empty entry renders as "not published". `tiktok` and `ironfield` are empty until those destinations are public.
+- **Community links**: edit `studioLinks` near the top of `app.js`. An empty entry renders as "not published".
 - **Ironfield roster**: edit `ironfieldUnits` in `ironfield.js`. Unit names are working designations and all ratings are provisional placeholder values. The page shows a "Provisional data" notice until you replace them and remove that notice in `ironfield.html`.
 - **Logos and gameplay media**: each flagship card has a `.logo-slot` (CF/IF monogram) and a `.media-slot` figure. Drop a logo image into the slot and replace the concept-art `<img>` with a gameplay capture in `assets/`.
 - **Devlog**: add or edit `<li>` items in the `.timeline` list in `index.html`. Use the classes `log-done`, `log-active`, or `log-next`.

@@ -83,14 +83,15 @@ try {
     const destinations = {
       discord: 'https://discord.gg/ew92V7w5xU',
       group: 'https://www.roblox.com/communities/570581477/Anti-pencil-slop-studios#!/about',
-      play: 'https://www.roblox.com/games/117288602894424/Copperfield#!'
+      play: 'https://www.roblox.com/games/117288602894424/Copperfield#!',
+      tiktok: 'https://www.tiktok.com/@antipencilslop',
+      ironfield: 'https://www.roblox.com/games/105832687638143/Ironfield'
     };
     Object.entries(destinations).forEach(([id, url]) => {
       const link = $('#' + id + '-link');
       check(link.href === url && !link.hidden && $('#' + id + '-status').hidden, id + ' published destination');
     });
     check($$('[data-destination="play"]').every(cta => cta.href === destinations.play), 'play CTAs use the published destination');
-    ['tiktok', 'ironfield'].forEach(id => check($('#' + id + '-link').hidden && !$('#' + id + '-status').hidden, id + ' placeholder stays unpublished'));
     $$('.game-card').forEach(card => {
       const [aegis, opfor] = card.querySelectorAll('.faction-toggle button');
       const panel = f => card.querySelector('.faction-panel[data-faction="' + f + '"]');

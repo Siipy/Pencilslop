@@ -1,13 +1,12 @@
 'use strict';
 
 // Publish only verified studio destinations. Empty entries render as unpublished.
-// TODO: add the TikTok profile URL and the Ironfield experience URL once they are public.
 const studioLinks = Object.freeze({
   discord: 'https://discord.gg/ew92V7w5xU',
   group: 'https://www.roblox.com/communities/570581477/Anti-pencil-slop-studios#!/about',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@antipencilslop',
   play: 'https://www.roblox.com/games/117288602894424/Copperfield#!',
-  ironfield: ''
+  ironfield: 'https://www.roblox.com/games/105832687638143/Ironfield'
 });
 const allowedHosts = Object.freeze({
   discord: ['discord.gg', 'discord.com'],
